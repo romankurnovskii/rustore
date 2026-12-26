@@ -4,7 +4,7 @@
  * Использует os.homedir() для кроссплатформенной поддержки
  */
 
-import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, existsSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {homedir} from 'node:os';
 import type {Config} from './types.js';
@@ -56,7 +56,14 @@ export function saveConfig(config: Config): void {
     }
 
     const existingConfig = existsSync(configFile) ? loadConfig() : {};
-    const mergedConfig = {...existingConfig, ...config};
+    const mergedConfig: Record<string, unknown> = {...existingConfig};
+    for (const [key, value] of Object.entries(config)) {
+      if (value === undefined) {
+        delete mergedConfig[key];
+      } else {
+        mergedConfig[key] = value;
+      }
+    }
 
     writeFileSync(configFile, JSON.stringify(mergedConfig, null, 2), 'utf-8');
 
@@ -92,4 +99,16 @@ export function getConfigDir(): string {
  */
 export function configExists(): boolean {
   return existsSync(getConfigFilePath());
+}
+
+/**
+ * Возвращает время последнего изменения файла конфигурации
+ */
+export function getConfigModifiedAt(): number | undefined {
+  const configFile = getConfigFilePath();
+  if (!existsSync(configFile)) {
+    return undefined;
+  }
+
+  return statSync(configFile).mtimeMs;
 }

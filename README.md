@@ -169,6 +169,7 @@ CLI сохраняет конфигурацию в `~/.rustore/config.json`:
   "keyId": "ваш-key-id",
   "privateKey": "ваш-приватный-ключ-base64",
   "token": "jwe-токен",
+  "tokenUpdatedAt": 1234567890,
   "tokenExpiresAt": 1234567890
 }
 ```
