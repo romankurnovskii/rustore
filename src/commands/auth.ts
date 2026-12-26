@@ -3,7 +3,7 @@
  */
 
 import {login} from '../api/auth.js';
-import {loadConfig, configExists, saveConfig} from '../config.js';
+import {loadConfig, configExists, saveConfig, getConfigModifiedAt} from '../config.js';
 
 /**
  * Команда входа в систему
@@ -20,10 +20,12 @@ export async function loginCommand(keyId: string, privateKey: string): Promise<v
 export function logoutCommand(): void {
   // Просто очищаем токен, но оставляем ключи
   const config = loadConfig();
-  delete config.token;
-  delete config.tokenExpiresAt;
-
-  saveConfig(config);
+  saveConfig({
+    ...config,
+    token: undefined,
+    tokenUpdatedAt: undefined,
+    tokenExpiresAt: undefined,
+  });
 
   console.log('✓ Выполнен выход из системы. Токен удалён.');
 }
@@ -46,6 +48,13 @@ export function whoamiCommand(): void {
 
   console.log(`Key ID: ${config.keyId}`);
   console.log(`Токен: ${config.token ? 'установлен' : 'не установлен'}`);
+
+  if (config.token) {
+    const updatedAt = config.tokenUpdatedAt ?? getConfigModifiedAt();
+    if (updatedAt) {
+      console.log(`Токен изменён: ${new Date(updatedAt).toLocaleString('ru-RU')}`);
+    }
+  }
 
   if (config.tokenExpiresAt) {
     const expiresAt = new Date(config.tokenExpiresAt);

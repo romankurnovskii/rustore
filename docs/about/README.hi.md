@@ -163,6 +163,7 @@ CLI कॉन्फ़िगरेशन को `~/.rustore/config.json` मे�
   "keyId": "आपका-key-id",
   "privateKey": "आपकी-निजी-कुंजी-base64",
   "token": "jwe-टोकन",
+  "tokenUpdatedAt": 1234567890,
   "tokenExpiresAt": 1234567890
 }
 ```

@@ -129,11 +129,13 @@ export async function login(keyId: string, privateKey: string): Promise<void> {
     throw new Error('Токен не получен в ответе API');
   }
 
+  const now = Date.now();
   const config: Config = {
     keyId,
     privateKey,
     token: tokenResponse.body.jwe,
-    tokenExpiresAt: Date.now() + tokenResponse.body.ttl * 1000,
+    tokenUpdatedAt: now,
+    tokenExpiresAt: now + tokenResponse.body.ttl * 1000,
   };
 
   saveConfig(config);
@@ -176,10 +178,12 @@ export async function getToken(): Promise<string> {
     throw new Error('Токен не получен в ответе API');
   }
 
+  const now = Date.now();
   const updatedConfig: Config = {
     ...config,
     token: tokenResponse.body.jwe,
-    tokenExpiresAt: Date.now() + tokenResponse.body.ttl * 1000,
+    tokenUpdatedAt: now,
+    tokenExpiresAt: now + tokenResponse.body.ttl * 1000,
   };
 
   saveConfig(updatedConfig);

@@ -166,6 +166,7 @@ CLI 将配置保存在 `~/.rustore/config.json`：
   "keyId": "您的-key-id",
   "privateKey": "您的-base64-私钥",
   "token": "jwe-令牌",
+  "tokenUpdatedAt": 1234567890,
   "tokenExpiresAt": 1234567890
 }
 ```

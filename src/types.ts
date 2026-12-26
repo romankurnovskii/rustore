@@ -22,6 +22,7 @@ export interface Config {
   keyId?: string;
   privateKey?: string;
   token?: string;
+  tokenUpdatedAt?: number;
   tokenExpiresAt?: number;
 }
 

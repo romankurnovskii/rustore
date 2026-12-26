@@ -5,11 +5,13 @@
 import {describe, it, expect, beforeEach} from '@jest/globals';
 import {existsSync, unlinkSync} from 'node:fs';
 import {join} from 'node:path';
-import {homedir} from 'node:os';
+import {tmpdir} from 'node:os';
 import {generateSignature, createAuthRequest, isTokenValid} from '../src/api/auth.js';
 import {saveConfig} from '../src/config.js';
 
-const CONFIG_FILE = join(homedir(), '.rustore', 'config.json');
+const TEST_CONFIG_DIR = join(tmpdir(), `rustore-auth-test-${process.pid}`);
+process.env.RUSTORE_CONFIG_DIR = TEST_CONFIG_DIR;
+const CONFIG_FILE = join(TEST_CONFIG_DIR, 'config.json');
 
 describe('Auth Module', () => {
   beforeEach(() => {
